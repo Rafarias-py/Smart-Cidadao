@@ -591,6 +591,21 @@ a:focus-visible {
 
 .request-notice strong { color: var(--ink); }
 
+.request-success {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 28px 12px;
+  text-align: center;
+}
+
+.request-success[hidden],
+.request-form[hidden] { display: none; }
+
+.request-success-icon { width: 58px; height: 58px; color: #047857; }
+.request-success h3 { margin: 0; color: var(--ink); font-size: 1.4rem; }
+.request-success p { margin: 0; color: var(--muted); }
+
 .request-form {
   display: flex;
   flex-direction: column;

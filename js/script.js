@@ -48,6 +48,7 @@
 
 const requestDialog = document.querySelector("#request-dialog");
 const requestForm = document.querySelector("#request-form");
+const requestSuccess = document.querySelector("#request-success");
 const requestFeedback = document.querySelector("#request-feedback");
 const photosInput = document.querySelector("#request-photos");
 const textFields = requestForm.querySelectorAll('input[type="text"], textarea');
@@ -56,7 +57,19 @@ textFields.forEach((field) => {
   field.addEventListener("input", () => field.setCustomValidity(""));
 });
 
-document.querySelector("#open-request")?.addEventListener("click", () => requestDialog.showModal());
+document.querySelector("#open-request")?.addEventListener("click", () => {
+  if (!requestSuccess.hidden) {
+    requestForm.reset();
+    textFields.forEach((field) => field.setCustomValidity(""));
+    photosInput.setCustomValidity("Selecione pelo menos uma foto.");
+    requestFeedback.textContent = "";
+    delete requestFeedback.dataset.state;
+    requestForm.hidden = false;
+    requestSuccess.hidden = true;
+  }
+
+  requestDialog.showModal();
+});
 
 document.querySelectorAll("[data-close-request]").forEach((button) => {
   button.addEventListener("click", () => requestDialog.close());
@@ -89,6 +102,7 @@ requestForm?.addEventListener("submit", (event) => {
     return;
   }
 
-  requestFeedback.textContent = "Informações preenchidas e validadas. O envio ainda não está conectado a um serviço.";
-  requestFeedback.dataset.state = "success";
+  requestForm.hidden = true;
+  requestSuccess.hidden = false;
+  requestSuccess.querySelector("h3").focus();
 });
